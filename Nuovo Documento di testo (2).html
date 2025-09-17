@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Una sorpresa per voi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#fefaf7;
+  --card:#fff;
+  --accent:#b83250;
+  --text:#333;
+  --muted:#6b6b6b;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background-color: var(--bg);
+  padding:24px;
+  background-image: 
+    radial-gradient(circle, rgba(184,50,80,0.03) 1px, transparent 1px),
+    radial-gradient(circle, rgba(184,50,80,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+}
+
+.card{
+  width:100%;
+  max-width:680px;
+  background:var(--card);
+  border-radius:18px;
+  box-shadow:0 8px 30px rgba(18,18,18,.08);
+  padding:32px;
+  text-align:center;
+  position: relative;
+  font-family: 'Dancing Script', cursive;
+  font-size:22px;
+  color: var(--text);
+}
+
+h1{margin:0 0 18px; font-size:32px; color:var(--accent)}
+h2{margin-bottom:16px; color:var(--accent)}
+.signature{
+  font-size:16px;
+  color: var(--muted);
+  margin-bottom:30px;
+}
+
+.hidden{display:none}
+.request{text-align:center}
+.response{margin-top:14px; font-weight:600}
+
+.rect-btn {
+  display: block;
+  width: 180px;
+  height: 60px;
+  margin: 20px auto 0 auto;
+  background-color: var(--accent);
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: center;
+  line-height: 60px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.rect-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+}
+
+.btn-colored {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:18px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-colored:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+}
+
+@media (max-width:420px){
+  h1{font-size:26px}
+  h2{font-size:22px}
+  .card{font-size:18px}
+  .rect-btn{width:140px;height:50px;line-height:50px;font-size:16px}
+}
+
+.dedica{
+  text-align:left;
+  margin-bottom:20px;
+  min-height:180px;
+  overflow-wrap: break-word;
+  position: relative;
+}
+</style>
+</head>
+<body>
+
+<main class="card" role="main">
+
+<!-- PAGINA 1 -->
+<section id="page1">
+<h1>Caro Antonio e cara Nicole,</h1>
+<div class="dedica" id="dedica1"></div>
+<div class="signature">Con affetto, <br/><strong>Raffaele &amp; Mena</strong></div>
+<button class="rect-btn" id="nextBtn">CLICCA QUI!!</button>
+</section>
+
+<!-- PAGINA 2 -->
+<section id="page2" class="hidden request" aria-hidden="true">
+<h2>Due anelli, una promessa, un momento unico…</h2>
+<div class="dedica" id="dedica2" style="margin-top:30px;"></div>
+<div style="display:flex;gap:10px;justify-content:center;margin-top:20px">
+<button class="btn-colored" id="yesBtn">Sì, con gioia!</button>
+<button class="btn-colored" id="noBtn">Mi dispiace, non posso</button>
+</div>
+<div id="afterReply" class="response" aria-live="polite"></div>
+</section>
+
+</main>
+
+<script>
+const nextBtn = document.getElementById('nextBtn');
+const page1 = document.getElementById('page1');
+const page2 = document.getElementById('page2');
+const afterReply = document.getElementById('afterReply');
+
+const testi1 = [
+  "Anche se la distanza ci separa, il legame che ci unisce resta profondo e speciale.",
+  "I momenti che riusciamo a vivere insieme (anche se pochi) hanno sempre un valore unico e indimenticabile.",
+  "Ed è proprio per questo che desideriamo affidarvi un compito che per noi significa davvero tanto, un gesto che renderà il nostro giorno ancora più speciale."
+];
+
+const testi2 = [
+  "Lo rendereste ancora più speciale portando all'altare le nostre fedi?"
+];
+
+function scriviTesto(testi, container, idx=0){
+  if(idx>=testi.length) return;
+  let i=0;
+  let par = document.createElement('p');
+  container.appendChild(par);
+
+  function scriviLettera(){
+    if(i<testi[idx].length){
+      par.textContent += testi[idx][i];
+      i++;
+      setTimeout(scriviLettera,50); // velocità scrittura: 50ms
+    } else {
+      scriviTesto(testi, container, idx+1);
+    }
+  }
+  scriviLettera();
+}
+
+function creaParticelle(tipo, quantita=40){
+  const container = document.createElement('div');
+  container.style.position = 'absolute';
+  container.style.top = '0';
+  container.style.left = '0';
+  container.style.width = '100%';
+  container.style.height = '100%';
+  container.style.pointerEvents = 'none';
+  container.style.overflow = 'hidden';
+  container.classList.add('particelle-container');
+  document.body.appendChild(container);
+
+  for(let i=0; i<quantita; i++){
+    const p = document.createElement('div');
+    p.style.position = 'absolute';
+    p.style.fontSize = `${Math.random()*24+16}px`;
+    p.style.opacity = Math.random();
+    p.style.transition = 'transform 2s linear, opacity 2s linear';
+    p.style.willChange = 'transform, opacity';
+
+    if(tipo === 'coriandoli'){
+      const colori = ['#f94144','#f3722c','#f9c74f','#90be6d','#43aa8b','#577590'];
+      p.textContent = '🎉';
+      p.style.color = colori[Math.floor(Math.random()*colori.length)];
+      p.style.bottom = `${Math.random()*50}px`;
+      p.style.left = `${Math.random()*100}%`;
+    } else if(tipo === 'triste'){
+      const emojiTriste = ['😢','😔','😞','😭'];
+      p.textContent = emojiTriste[Math.floor(Math.random()*emojiTriste.length)];
+      p.style.top = `${-Math.random()*50}px`;
+      p.style.left = `${Math.random()*100}%`;
+    }
+
+    container.appendChild(p);
+
+    setTimeout(()=> {
+      const rotate = Math.random()*720 - 360;
+      const translateX = Math.random()*200 - 100;
+      if(tipo === 'coriandoli'){
+        const translateY = -(window.innerHeight + Math.random()*200);
+        p.style.transform = `translate(${translateX}px, ${translateY}px) rotate(${rotate}deg)`;
+      } else if(tipo === 'triste'){
+        const translateY = window.innerHeight + 100 + Math.random()*100;
+        p.style.transform = `translate(${translateX}px, ${translateY}px) rotate(${rotate}deg)`;
+        p.style.opacity = 0;
+      }
+    }, 100);
+
+    setTimeout(()=> container.remove(), 2500);
+  }
+}
+
+window.onload = () => scriviTesto(testi1, document.getElementById('dedica1'));
+
+nextBtn.addEventListener('click', ()=>{
+  page1.classList.add('hidden');
+  page2.classList.remove('hidden');
+  page2.setAttribute('aria-hidden','false');
+  scriviTesto(testi2, document.getElementById('dedica2'));
+});
+
+document.getElementById('yesBtn').addEventListener('click', ()=>{
+  afterReply.textContent = "Grazie mille! ❤️";
+  creaParticelle('coriandoli',40);
+});
+
+document.getElementById('noBtn').addEventListener('click', ()=>{
+  afterReply.textContent = "Grazie lo stesso, vi aspettiamo al nostro matrimonio.";
+  creaParticelle('triste',30);
+});
+</script>
+
+</body>
+</html>
